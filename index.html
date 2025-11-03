@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRAVENIC - Belajar dan Kelola Keuangan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e4376;
+            --secondary-color: #2b5876;
+            --accent-color: #6a11cb;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --gradient: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,170.7C960,160,1056,160,1152,170.7C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .product-details {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .product-description {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .product-features {
+            margin-bottom: 20px;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-features li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .product-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--dark-color);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .selected-product {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .product-price-modal {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-container input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 1px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            background: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .file-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .payment-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .payment-detail {
+            margin: 8px 0;
+            padding-left: 15px;
+        }
+
+        .whatsapp-instruction {
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .whatsapp-instruction h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .upload-instruction {
+            background: #ffeb3b;
+            color: #333;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .product-section {
+                padding: 50px 0;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Selamat Datang di STRAVENIC</h1>
+                <p class="subtitle">Belajar dan kelola keuanganmu dengan cerdas bersama kami 💸</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+            <div class="products-grid">
+                <!-- Produk 1: Spendingcap -->
+                <div class="product-card">
+                    <div class="product-badge">Terlaris</div>
+                    <div class="product-image">
+                        Spendingcap<br>50/30/20
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Spendingcap 50/30/20</h3>
+                        <p class="product-description">Panduan pengelolaan keuangan modern berbasis metode 50/30/20 untuk mengatur pengeluaran dengan bijak.</p>
+                        
+                        <div class="product-features">
+                            <ul>
+                                <li>Metode budgeting 50/30/20</li>
+                                <li>Template excel otomatis</li>
+                                <li>Tips menabung efektif</li>
+                                <li>Video tutorial lengkap</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-price">Rp10.000</div>
+                        <button class="btn buy-btn" data-product="Spendingcap 50/30/20" data-price="Rp10.000">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2: GROW UP UMKM -->
+                <div class="product-card">
+                    <div class="product-badge">Baru</div>
+                    <div class="product-image">
+                        GROW UP<br>UMKM
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">GROW UP UMKM</h3>
+                        <p class="product-description">Modul lengkap untuk mengembangkan bisnis kecil dan UMKM dengan strategi yang terbukti efektif.</p>
+                        
+                        <div class="product-features">
+                            <ul>
+                                <li>Strategi pemasaran digital</li>
+                                <li>Manajemen keuangan UMKM</li>
+                                <li>Analisis pasar & kompetitor</li>
+                                <li>Scale-up bisnis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="product-price">Rp10.000</div>
+                        <button class="btn buy-btn" data-product="GROW UP UMKM" data-price="Rp10.000">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">Form Pembelian</h2>
+            
+            <div class="selected-product">
+                <div class="product-name" id="selectedProductName">-</div>
+                <div class="product-price-modal" id="selectedProductPrice">-</div>
+            </div>
+
+            <form id="purchaseForm">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap *</label>
+                    <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="Masukkan email aktif">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor WhatsApp *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Contoh: 081234567890">
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentProof">Upload Bukti Pembayaran *</label>
+                    <div class="file-input-container">
+                        <input type="file" id="paymentProof" name="payment_proof" accept="image/*" required>
+                        <div class="file-input-label">📎 Klik untuk memilih file bukti transfer (JPG, PNG)</div>
+                    </div>
+                    <div class="file-name" id="fileName">Belum ada file yang dipilih</div>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Pesan Tambahan (Opsional)</label>
+                    <textarea id="message" name="message" placeholder="Tulis pertanyaan atau informasi tambahan..."></textarea>
+                </div>
+
+                <div class="upload-instruction">
+                    ⚠️ <strong>Penting:</strong> Setelah diarahkan ke WhatsApp, jangan lupa upload bukti pembayaran yang sudah dipilih di atas!
+                </div>
+
+                <div class="payment-info">
+                    <div class="payment-method">💳 Metode Pembayaran</div>
+                    <div class="payment-detail">
+                        <strong>Dana:</strong> 085270272880
+                    </div>
+                    <div class="payment-detail">
+                        <strong>BNI:</strong> 1934735674 (Patricia Grace Alica)
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn" style="background: #25D366;">
+                    📱 Lanjut ke WhatsApp & Upload Bukti
+                </button>
+            </form>
+
+            <div class="whatsapp-instruction">
+                <h4>📞 Butuh Bantuan?</h4>
+                <p>Hubungi kami langsung di WhatsApp: 081370181527</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>©️ 2025 STRAVENIC | Semua Hak Dilindungi</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variabel global untuk menyimpan data produk yang dipilih
+        let selectedProduct = {
+            name: '',
+            price: ''
+        };
+
+        // Modal functionality
+        const modal = document.getElementById('purchaseModal');
+        const buyBtns = document.querySelectorAll('.buy-btn');
+        const closeModal = document.getElementById('closeModal');
+        const purchaseForm = document.getElementById('purchaseForm');
+        const selectedProductName = document.getElementById('selectedProductName');
+        const selectedProductPrice = document.getElementById('selectedProductPrice');
+        const paymentProof = document.getElementById('paymentProof');
+        const fileName = document.getElementById('fileName');
+        const filePreview = document.getElementById('filePreview');
+
+        // Fungsi untuk membuka modal dengan data produk
+        function openModal(productName, productPrice) {
+            selectedProduct.name = productName;
+            selectedProduct.price = productPrice;
+            
+            // Update tampilan modal
+            selectedProductName.textContent = productName;
+            selectedProductPrice.textContent = productPrice;
+            
+            // Reset form
+            purchaseForm.reset();
+            fileName.textContent = "Belum ada file yang dipilih";
+            filePreview.innerHTML = "";
+            
+            // Tampilkan modal
+            modal.style.display = 'flex';
+        }
+
+        // Event listener untuk tombol beli
+        buyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const productName = btn.getAttribute('data-product');
+                const productPrice = btn.getAttribute('data-price');
+                openModal(productName, productPrice);
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Preview file yang diupload
+        paymentProof.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                fileName.textContent = file.name;
+                
+                // Tampilkan preview gambar
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        filePreview.innerHTML = `<img src="${e.target.result}" alt="Preview bukti pembayaran">`;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    filePreview.innerHTML = '<p>File bukan gambar</p>';
+                }
+            } else {
+                fileName.textContent = "Belum ada file yang dipilih";
+                filePreview.innerHTML = "";
+            }
+        });
+
+        // Form submission - Redirect ke WhatsApp
+        purchaseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Ambil data dari form
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const file = paymentProof.files[0];
+            
+            // Validasi form
+            if (!name || !email || !phone || !file) {
+                alert('Harap lengkapi semua field yang wajib diisi termasuk upload bukti pembayaran!');
+                return;
+            }
+
+            // Validasi ukuran file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar. Maksimal 5MB');
+                return;
+            }
+
+            // Format nomor telepon (hapus karakter selain angka)
+            const formattedPhone = phone.replace(/\D/g, '');
+            
+            // Buat pesan WhatsApp
+            const whatsappMessage = `Halo STRAVENIC! Saya ingin membeli produk:
+
+📦 *PRODUK:* ${selectedProduct.name}
+💰 *HARGA:* ${selectedProduct.price}
+
+👤 *DATA PEMBELI:*
+• Nama: ${name}
+• Email: ${email}
+• WhatsApp: ${phone}
+
+📎 *BUKTI PEMBAYARAN:* 
+File: ${file.name} (${(file.size / 1024).toFixed(0)} KB)
+
+${message ? `💬 *PESAN TAMBAHAN:* ${message}` : ''}
+
+*Saya sudah upload bukti pembayaran di form website. Mohon dicek dan konfirmasi.* Terima kasih!`;
+
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Buat URL WhatsApp
+            const whatsappURL = `https://wa.me/6281370181527?text=${encodedMessage}`;
+            
+            // Redirect ke WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Tampilkan alert instruksi
+            alert('✅ Form berhasil dikirim!\n\n📱 Sekarang Anda akan diarahkan ke WhatsApp.\n\n⚠️ JANGAN LUPA: Setelah WhatsApp terbuka, upload manual bukti pembayaran yang sudah Anda pilih tadi dengan menekan tombol 📎 (attachment) di WhatsApp!');
+            
+            // Tutup modal
+            modal.style.display = 'none';
+        });
+
+        // Format nomor telepon otomatis
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
